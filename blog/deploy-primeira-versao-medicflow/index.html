@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      Deploy da primeira versão do MedicFlow: arquitetura, stack e aprendizados —
+      André Blos Aliatti
+    </title>
+    <meta
+      name="description"
+      content="Deploy da primeira versão do MedicFlow: uma aplicação full stack em produção com Java, Spring Boot, React, PostgreSQL, Flyway e JWT."
+    />
+
+    <meta name="author" content="André Blos Aliatti" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://andreblosaliatti.dev/blog/deploy-primeira-versao-medicflow/"
+    />
+
+    <meta
+      property="og:title"
+      content="Deploy da primeira versão do MedicFlow: arquitetura, stack e aprendizados"
+    />
+    <meta
+      property="og:description"
+      content="Uma aplicação full stack em produção com Java, Spring Boot, React, PostgreSQL, Flyway e JWT."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://andreblosaliatti.dev/blog/deploy-primeira-versao-medicflow/"
+    />
+    <meta
+      property="og:image"
+      content="/assets/img/blog/medicflow-dashboard.png"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Deploy da primeira versão do MedicFlow: arquitetura, stack e aprendizados"
+    />
+    <meta
+      name="twitter:description"
+      content="Primeira versão do MedicFlow em produção: arquitetura, stack, segurança, testes e deploy."
+    />
+    <meta
+      name="twitter:image"
+      content="/assets/img/blog/medicflow-dashboard.png"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/styles/themes/default.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/webawesome.loader.js"
+    ></script>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../css/global.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="../../index.html" aria-label="Voltar para Home">
+          <img
+            class="brand-logo"
+            src="../../assets/img/logo-andre-transp.png"
+            alt="André Blos Aliatti"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="brand-text">André Blos Aliatti</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a class="nav-link-desktop" href="/sobre/">Sobre</a>
+          <a class="nav-link-desktop" href="/projetos/">Portfólio</a>
+          <a class="nav-link-desktop" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link-desktop" href="/contato/">Contato</a>
+        </nav>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <wa-icon name="bars"></wa-icon>
+        </button>
+      </div>
+
+      <nav class="nav-panel" id="navPanel" hidden>
+        <div class="container nav-inner">
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link nav-cta" href="/contato/">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="main">
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">ARTIGO</p>
+
+          <h1 class="h1">
+            Deploy da primeira versão do MedicFlow: arquitetura, stack e aprendizados de uma aplicação full stack em produção
+            <span class="h1-accent">
+              Do backend ao frontend, do banco ao deploy: o ponto em que estudo isolado vira sistema real.
+            </span>
+          </h1>
+
+          <p class="muted">Abr 2026 • 8–10 min de leitura</p>
+
+          <div class="chips">
+            <span class="chip">MedicFlow</span>
+            <span class="chip">Full Stack</span>
+            <span class="chip">Deploy</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="post-cover">
+            <img
+              src="../../assets/img/blog/medicflow-deploy-capa.png"
+              alt="Dashboard do MedicFlow em produção"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <article class="card article">
+            <p class="muted">Por André Blos Aliatti</p>
+
+            <p>
+              Depois de bastante estudo, refatoração e validação de base técnica,
+              subi a primeira versão funcional do MedicFlow, uma aplicação web
+              full stack para gestão clínica e prontuário eletrônico.
+            </p>
+
+            <p>
+              Mais do que “colocar um projeto no ar”, esse deploy representou uma
+              mudança importante no meu processo de aprendizado. Até certo ponto,
+              estudar backend, frontend, banco de dados e segurança parece uma
+              coleção de assuntos separados. Quando a aplicação entra em produção,
+              essas partes finalmente deixam de ser teoria isolada e passam a
+              funcionar como sistema.
+            </p>
+
+            <p>
+              O MedicFlow nasceu com foco em arquitetura organizada, separação de
+              responsabilidades e evolução gradual. A ideia não era simplesmente
+              montar telas e endpoints, mas estruturar uma base que suportasse
+              crescimento sem virar um projeto frágil logo nas primeiras mudanças.
+            </p>
+
+            <h2 class="h2">O que foi publicado nesta primeira versão</h2>
+
+            <p>
+              Essa primeira entrega já coloca em produção um fluxo real de
+              aplicação web, com backend, frontend e banco integrados.
+            </p>
+
+            <p>Entre os elementos que já estão funcionando, estão:</p>
+
+            <ul class="about-list">
+              <li>autenticação de usuário</li>
+              <li>interface de login</li>
+              <li>dashboard inicial</li>
+              <li>estrutura de agenda e consultas</li>
+              <li>gestão de pacientes</li>
+              <li>integração entre frontend e API REST</li>
+              <li>persistência em banco PostgreSQL</li>
+              <li>versionamento de banco com Flyway</li>
+            </ul>
+
+            <p>
+              Ou seja, não é apenas um protótipo visual. Já existe uma base
+              funcional com regras, persistência e comunicação entre camadas.
+            </p>
+
+            <h2 class="h2">Stack utilizada</h2>
+
+            <p>
+              A primeira versão do MedicFlow foi construída com a seguinte stack:
+            </p>
+
+            <ul class="about-list">
+              <li>Backend: Java 21 + Spring Boot 3.2.5</li>
+              <li>Banco de dados: PostgreSQL</li>
+              <li>Migrações: Flyway</li>
+              <li>Segurança: JWT com JJWT</li>
+              <li>Frontend: React + TypeScript + Vite</li>
+              <li>Arquitetura de API: REST com paginação e filtros</li>
+            </ul>
+
+            <p>
+              A escolha dessa stack não foi aleatória. Ela atende bem um tipo de
+              aplicação que exige organização, segurança, persistência consistente
+              e separação clara entre responsabilidades.
+            </p>
+
+            <h2 class="h2">Arquitetura: mais importante do que “fazer funcionar”</h2>
+
+            <p>
+              Uma das decisões centrais no projeto foi não tratar backend como um
+              bloco único de código.
+            </p>
+
+            <p>
+              A aplicação segue uma divisão em camadas e responsabilidades bem
+              definida:
+            </p>
+
+            <ul class="about-list">
+              <li>Controller → entrada da API e exposição dos endpoints REST</li>
+              <li>Service → regras de negócio</li>
+              <li>Repository → acesso aos dados via JPA</li>
+              <li>DTOs → separação entre modelo interno e contrato da API</li>
+            </ul>
+
+            <p>
+              Essa estrutura não existe apenas por formalidade. Ela ajuda a evitar
+              um erro muito comum em projetos iniciantes: colocar regra de negócio
+              em qualquer lugar, misturar acesso a dados com validação e criar
+              classes difíceis de manter.
+            </p>
+
+            <p>
+              Quando essa separação é respeitada desde cedo, o sistema fica mais
+              previsível, mais fácil de testar e menos doloroso de evoluir.
+            </p>
+
+            <h2 class="h2">Controle de acesso e segurança</h2>
+
+            <p>
+              Outro ponto importante nessa primeira versão foi a implementação de
+              autenticação e autorização com JWT.
+            </p>
+
+            <p>O sistema já trabalha com perfis de acesso, como por exemplo:</p>
+
+            <ul class="about-list">
+              <li>ADMIN</li>
+              <li>MÉDICO</li>
+              <li>e outros papéis planejados na evolução do projeto</li>
+            </ul>
+
+            <p>
+              Esse controle de acesso evita tratar segurança como “ajuste final”.
+              Em sistemas reais, principalmente na área de saúde, segurança não é
+              adereço. Ela precisa fazer parte da arquitetura desde cedo.
+            </p>
+
+            <h2 class="h2">O que os prints mostram</h2>
+
+            <h3 class="h3">1. Tela de login</h3>
+
+            <div class="post-cover">
+              <img
+                src="../../assets/img/blog/medicflow-login.png"
+                alt="Tela de login do MedicFlow integrada ao backend com autenticação"
+                loading="lazy"
+              />
+            </div>
+
+            <p>
+              A tela de login já representa a entrada real da aplicação,
+              conectada ao backend e integrada ao fluxo de autenticação.
+            </p>
+
+            <p>
+              Ela deixa claro que o projeto não está restrito a endpoints testados
+              por Postman. Já existe uma camada de interface funcionando como
+              parte do produto.
+            </p>
+
+            <h3 class="h3">2. Dashboard inicial</h3>
+
+            <div class="post-cover">
+              <img
+                src="../../assets/img/blog/medicflow-dashboard.png"
+                alt="Dashboard do MedicFlow com agenda, consultas e indicadores"
+                loading="lazy"
+              />
+            </div>
+
+            <p>
+              O dashboard mostra a aplicação já organizada como sistema de uso
+              real: navegação lateral, visão geral do dia, consultas,
+              agendamentos e pendências.
+            </p>
+
+            <p>
+              Esse tipo de tela é importante porque exige integração entre:
+            </p>
+
+            <ul class="about-list">
+              <li>backend</li>
+              <li>frontend</li>
+              <li>modelagem de dados</li>
+              <li>status de negócio</li>
+              <li>organização visual</li>
+            </ul>
+
+            <p>
+              É justamente nesse ponto que a ideia de aplicação full stack começa
+              a fazer sentido na prática.
+            </p>
+
+            <h3 class="h3">3. Infraestrutura em produção</h3>
+
+            <div class="post-cover">
+              <img
+                src="../../assets/img/blog/medicflow-railway.png"
+                alt="Infraestrutura do MedicFlow rodando no Railway com backend, frontend e banco"
+                loading="lazy"
+              />
+            </div>
+
+            <p>
+              O print do Railway mostra a aplicação distribuída em serviços, com
+              backend, frontend e banco funcionando em ambiente cloud.
+            </p>
+
+            <p>
+              Isso é relevante porque deploy muda a natureza do projeto. Enquanto
+              tudo roda localmente, muitos problemas ainda estão escondidos.
+              Quando a aplicação vai para produção, entram em jogo variáveis de
+              ambiente, CORS, conexão com banco, organização de serviços,
+              configuração de build e vários detalhes que não aparecem em
+              tutoriais simplificados.
+            </p>
+
+            <h2 class="h2">Funcionalidades já implementadas</h2>
+
+            <p>Nesta primeira versão, o MedicFlow já conta com:</p>
+
+            <ul class="about-list">
+              <li>CRUD de pacientes</li>
+              <li>gestão de consultas</li>
+              <li>agenda inicial</li>
+              <li>prescrição de medicamentos vinculada à consulta</li>
+              <li>estrutura base para exames e evolução clínica</li>
+              <li>paginação e filtros no frontend consumindo a API</li>
+            </ul>
+
+            <p>
+              Esses elementos já formam uma base coerente para continuar
+              evoluindo o sistema sem precisar recomeçar a arquitetura.
+            </p>
+
+            <h2 class="h2">Testes e consistência</h2>
+
+            <p>
+              Além da funcionalidade visível, a aplicação também já conta com
+              testes para validar comportamento e reduzir fragilidade.
+            </p>
+
+            <p>Entre os tipos de testes implementados, estão:</p>
+
+            <ul class="about-list">
+              <li>testes unitários com JUnit e Mockito</li>
+              <li>testes de integração com Spring Boot Test e MockMvc</li>
+              <li>validação de regras de negócio</li>
+              <li>testes de autenticação e autorização</li>
+            </ul>
+
+            <p>
+              Esse ponto importa porque colocar software em produção sem testes
+              até pode parecer rápido no curto prazo, mas normalmente cobra um
+              preço alto depois.
+            </p>
+
+            <h2 class="h2">O que esse deploy representou tecnicamente</h2>
+
+            <p>
+              Esse deploy foi importante não só porque o projeto “subiu”, mas
+              porque ele consolidou vários conceitos que, separados, parecem
+              abstratos:
+            </p>
+
+            <ul class="about-list">
+              <li>arquitetura em camadas</li>
+              <li>API REST</li>
+              <li>autenticação com JWT</li>
+              <li>consumo de API no frontend</li>
+              <li>versionamento de banco</li>
+              <li>deploy em cloud</li>
+              <li>integração entre serviços</li>
+            </ul>
+
+            <p>
+              Na prática, esse tipo de projeto ensina mais do que estudar cada
+              assunto isoladamente. Ele obriga a conectar decisões técnicas com
+              comportamento real do sistema.
+            </p>
+
+            <h2 class="h2">Próximos passos</h2>
+
+            <p>
+              A primeira versão do MedicFlow já está funcional em produção, mas
+              ainda é uma base inicial.
+            </p>
+
+            <p>Os próximos passos incluem:</p>
+
+            <ul class="about-list">
+              <li>refinamento da segurança</li>
+              <li>melhorias de performance</li>
+              <li>evolução dos módulos clínicos</li>
+              <li>expansão dos fluxos administrativos</li>
+              <li>amadurecimento da experiência de uso</li>
+            </ul>
+
+            <p>
+              O objetivo não é transformar rapidamente o projeto em “produto
+              final”, mas evoluí-lo com consistência técnica.
+            </p>
+
+            <h2 class="h2">Conclusão</h2>
+
+            <p>
+              Subir a primeira versão do MedicFlow foi um marco importante porque
+              tornou visível algo que no estudo isolado nem sempre aparece:
+              software é integração de camadas, decisões e responsabilidades.
+            </p>
+
+            <p>Não basta fazer tela.</p>
+            <p>Não basta fazer endpoint.</p>
+            <p>Não basta conectar banco.</p>
+
+            <p>
+              O que realmente diferencia uma aplicação que pode evoluir de outra
+              que trava cedo é a estrutura construída por trás.
+            </p>
+
+            <p>
+              O MedicFlow ainda vai crescer bastante, mas essa primeira versão já
+              cumpre um papel importante: provar que a base está de pé.
+            </p>
+
+            <hr />
+
+            <h2 class="h2">Assinatura</h2>
+
+            <p class="muted">
+              André Blos Aliatti é desenvolvedor em construção, compartilhando sua
+              jornada real na tecnologia, com foco em backend, frontend e projetos
+              práticos.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="/blog/">Voltar ao blog</a>
+              <a class="btn ghost" href="/projetos/">Ver projetos</a>
+            </div>
+
+            <footer class="post-tags">
+              <span>Tags:</span>
+              <a href="/tag/medicflow/">MedicFlow</a>
+              <a href="/tag/deploy/">Deploy</a>
+              <a href="/tag/full-stack/">Full Stack</a>
+              <a href="/tag/java-spring-boot/">Java + Spring Boot</a>
+              <a href="/tag/react-typescript/">React + TypeScript</a>
+              <a href="/tag/andre-blos-aliatti/">André Blos Aliatti</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> André Blos Aliatti</p>
+      </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
