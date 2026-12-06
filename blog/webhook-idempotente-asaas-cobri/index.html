@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      Webhook idempotente na prática: como não cobrar duas vezes o mesmo cliente —
+      André Blos Aliatti
+    </title>
+    <meta
+      name="description"
+      content="Como a integração do Asaas no COBRI trata webhooks duplicados, fora de ordem e antecipados com conciliação idempotente — e por que o mesmo evento, processado duas vezes, precisa ter o efeito de uma só vez. Por André Blos Aliatti."
+    />
+
+    <meta name="author" content="André Blos Aliatti" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://andreblosaliatti.dev/blog/webhook-idempotente-asaas-cobri/"
+    />
+
+    <meta
+      property="og:title"
+      content="Webhook idempotente na prática: como não cobrar duas vezes o mesmo cliente"
+    />
+    <meta
+      property="og:description"
+      content="Webhooks podem chegar duplicados, fora de ordem ou antes da hora. No COBRI, a integração com o Asaas trata cada evento com conciliação idempotente para a mesma cobrança nunca ser processada duas vezes."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://andreblosaliatti.dev/blog/webhook-idempotente-asaas-cobri/"
+    />
+    <meta property="og:image" content="/assets/img/og-default.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Webhook idempotente na prática: como não cobrar duas vezes o mesmo cliente"
+    />
+    <meta
+      name="twitter:description"
+      content="O mesmo evento, processado duas vezes, precisa ter o efeito de uma só vez. Como tratamos isso na integração do Asaas no COBRI."
+    />
+    <meta name="twitter:image" content="/assets/img/og-default.png" />
+
+    <!-- Web Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/styles/themes/default.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/webawesome.loader.js"
+    ></script>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../css/global.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="../../index.html" aria-label="Voltar para Home">
+          <img
+            class="brand-logo"
+            src="../../assets/img/logo-andre-transp.png"
+            alt="André Blos Aliatti"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="brand-text">André Blos Aliatti</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a class="nav-link-desktop" href="/sobre/">Sobre</a>
+          <a class="nav-link-desktop" href="/projetos/">Portfólio</a>
+          <a class="nav-link-desktop" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link-desktop" href="/contato/">Contato</a>
+        </nav>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <wa-icon name="bars"></wa-icon>
+        </button>
+      </div>
+
+      <nav class="nav-panel" id="navPanel" hidden>
+        <div class="container nav-inner">
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link nav-cta" href="/contato/">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="main">
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">ARTIGO</p>
+
+          <h1 class="h1">
+            Webhook idempotente na prática: como não cobrar duas vezes o mesmo cliente
+            <span class="h1-accent">
+              O mesmo evento, processado duas vezes, precisa ter o efeito de uma só vez.
+            </span>
+          </h1>
+
+          <p class="muted">Dez 2026 • 8–10 min de leitura</p>
+
+          <div class="chips">
+            <span class="chip">Webhook</span>
+            <span class="chip">Asaas</span>
+            <span class="chip">Backend</span>
+            <span class="chip">Java</span>
+            <span class="chip">Spring Boot</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPA -->
+      <section class="section">
+        <div class="container">
+          <div class="post-cover">
+            <img
+              src="../../assets/img/og-default.png"
+              alt="Capa do artigo: Webhook idempotente na prática: como não cobrar duas vezes o mesmo cliente"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO -->
+      <section class="section">
+        <div class="container">
+          <article class="card article">
+            <p class="muted">Por André Blos Aliatti</p>
+
+            <p>
+              Quem trabalha com cobrança aprende rápido uma lição: o erro mais caro
+              não é uma tela feia nem uma mensagem mal escrita. É processar a mesma
+              cobrança duas vezes.
+            </p>
+
+            <p>
+              Foi exatamente esse problema que eu tratei em dezembro de 2026 no
+              COBRI, ao integrar o Asaas para a cobrança comercial do próprio SaaS.
+              O COBRI é uma plataforma SaaS modular e multiempresa, e a sua V1 é
+              só o Módulo de Cobrança: ele registra clientes e títulos, importa
+              arquivos com conferência, agrupa a comunicação por cliente em
+              WhatsApp e e-mail, com confirmação humana antes do envio, e
+              processa tudo em fila persistente. Um ponto importante: ele controla
+              tentativas de comunicação — não verifica pagamentos dos clientes
+              finais.
+            </p>
+
+            <p>
+              A cobrança comercial do SaaS é um domínio separado. É ela que usa o
+              Asaas: assinatura mensal, criação de mensalidades recorrentes e
+              conciliação das faturas por webhook. E é aí que a idempotência deixa
+              de ser teoria e vira necessidade.
+            </p>
+
+            <p>
+              A stack do projeto é Java 21, Spring Boot, React, PostgreSQL,
+              Railway, Flyway e R2. O trabalho está em homologação e validação
+              final — este artigo fala do que foi construído e do raciocínio por
+              trás, não de um lançamento.
+            </p>
+
+            <h2 class="h2">O problema: o webhook não chega do jeito que a gente imagina</h2>
+
+            <p>
+              Um webhook é uma notificação assíncrona: quando uma fatura muda de
+              estado no provedor de pagamento, ele envia um evento para o nosso
+              sistema. Na documentação, isso parece uma conversa simples — um
+              evento, uma atualização. Na prática, três coisas acontecem com
+              frequência:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Evento duplicado.</strong> O provedor não recebeu a
+                confirmação a tempo, ou houve um retry, e o mesmo evento chega
+                duas vezes.
+              </li>
+              <li>
+                <strong>Evento fora de ordem.</strong> Um evento mais recente
+                chega antes de um evento mais antigo sobre a mesma fatura.
+              </li>
+              <li>
+                <strong>Evento antecipado.</strong> O webhook chega antes de o
+                nosso lado estar pronto para conciliá-lo — por exemplo, antes de
+                a fatura correspondente existir no nosso banco com o identificador
+                esperado.
+              </li>
+            </ul>
+
+            <p>
+              Se o sistema tratar cada entrega como se fosse um evento novo, o
+              resultado pode ser desastroso: conciliar a mesma fatura duas vezes,
+              mostrar um status errado, ou registrar uma cobrança que não
+              corresponde à realidade. Em cobrança, “processar de novo, só por
+              garantia” não é uma opção segura.
+            </p>
+
+            <h2 class="h2">O que é idempotência</h2>
+
+            <p>
+              Idempotência é uma propriedade simples de enunciar e trabalhosa de
+              garantir: o mesmo evento, processado duas vezes, precisa ter o
+              mesmo efeito que processado uma só vez.
+            </p>
+
+            <p>
+              Na prática, isso significa três decisões de projeto:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Identificar o evento.</strong> Cada evento precisa ter
+                uma identidade estável — um identificador do provedor — para que
+                o sistema reconheça uma entrega repetida.
+              </li>
+              <li>
+                <strong>Registrar o que já foi processado.</strong> Antes de
+                aplicar o efeito, o sistema consulta se aquele evento já foi
+                processado. Se sim, ele não aplica o efeito de novo.
+              </li>
+              <li>
+                <strong>Separar receber de aplicar.</strong> Receber o webhook é
+                uma coisa; aplicar a mudança de estado é outra. Um evento pode
+                ser recebido e registrado como “visto” mesmo quando a sua
+                aplicação precisa esperar — por exemplo, quando ele chega
+                antecipado.
+              </li>
+            </ul>
+
+            <p>
+              O ponto central é: a conciliação não pode depender da ordem nem da
+              quantidade de entregas. Ela precisa depender do estado atual da
+              fatura e da identidade do evento.
+            </p>
+
+            <h2 class="h2">O caso do Asaas no COBRI</h2>
+
+            <p>
+              No COBRI, a integração com o Asaas cobre a cobrança comercial do
+              SaaS: assinatura mensal e mensalidades recorrentes. Quando uma
+              fatura muda de estado no Asaas, o webhook avisa o COBRI, que
+              precisa conciliar essa fatura com o registro interno
+              correspondente — sem duplicar, sem perder e sem mostrar um estado
+              que não corresponde ao que o provedor informou.
+            </p>
+
+            <p>
+              O trabalho de dezembro de 2026 foi justamente fechar esse ciclo:
+              criar as mensalidades recorrentes, aceitar os identificadores do
+              Asaas, conciliar o webhook mesmo quando ele chega antecipado e
+              deixar visível, ao lado da cobrança, o motivo quando algo é
+              rejeitado — em vez de mostrar apenas um genérico “falhou”.
+            </p>
+
+            <p>
+              Mostrar o motivo da rejeição parece um detalhe de interface, mas
+              muda o trabalho de quem opera o sistema: em vez de adivinhar o que
+              aconteceu, a pessoa vê o que o provedor informou e decide o
+              próximo passo com informação.
+            </p>
+
+            <h2 class="h2">O que foi feito</h2>
+
+            <p>
+              Em resumo, quatro frentes foram trabalhadas nesta integração:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Aceitar novos IDs do Asaas.</strong> A conciliação
+                precisou lidar com identificadores novos do provedor sem quebrar
+                a associação com as faturas já registradas no COBRI.
+              </li>
+              <li>
+                <strong>Conciliar o webhook antecipado.</strong> Quando o evento
+                chega antes do dado estar pronto do nosso lado, ele não é
+                descartado nem aplicado às cegas: a conciliação trata esse caso
+                para que a fatura seja reconciliada corretamente quando o dado
+                estiver disponível.
+              </li>
+              <li>
+                <strong>Mostrar o motivo da rejeição ao lado da cobrança.</strong>
+                O feedback de rejeição do Asaas passou a aparecer junto à
+                cobrança, para que a operação entenda o que aconteceu sem
+                precisar investigar nos logs.
+              </li>
+              <li>
+                <strong>Teste de idempotência e diagnóstico de conciliação.</strong>
+                O caminho de conciliação foi coberto por teste de idempotência,
+                e os casos de faturas com conciliação incerta passaram a ser
+                diagnosticados — ou seja, investigados com evidência, em vez de
+                tratados como erro genérico.
+              </li>
+            </ul>
+
+            <p>
+              Nenhuma dessas frentes é, isoladamente, uma funcionalidade
+              “visível” para o usuário final. Juntas, elas são o que separa uma
+              integração que funciona na demonstração de uma integração que
+              sobrevive ao comportamento real de um webhook.
+            </p>
+
+            <h2 class="h2">Um esboço do raciocínio, em pseudocódigo</h2>
+
+            <p>
+              O trecho abaixo é um pseudocódigo genérico e ilustrativo — não é o
+              código exato do repositório. Ele resume a ideia central:
+            </p>
+
+            <pre><code>// Pseudocódigo ilustrativo — não é o código exato do COBRI.
+funcao processarWebhook(evento):
+    chave = evento.id  // identidade estável do evento
+
+    se jaProcessado(chave):
+        // Entrega repetida: registra, mas não aplica o efeito de novo.
+        retornar "já processado"
+
+    registrarRecebimento(chave, evento)
+
+    fatura = buscarFaturaPorIdDoProvedor(evento.faturaId)
+
+    se fatura == nula:
+        // Webhook antecipado: não descarta, deixa para conciliar
+        // quando o dado estiver disponível.
+        marcarComoPendente(chave)
+        retornar "aguardando fatura"
+
+    aplicarTransicaoDeEstado(fatura, evento.estado)
+    marcarComoProcessado(chave)</code></pre>
+
+            <p>
+              Dois detalhes merecem atenção nesse esboço. Primeiro, o registro
+              de recebimento precisa acontecer de forma que uma segunda entrega
+              do mesmo evento não consiga passar pela verificação — a checagem e
+              o registro precisam andar juntos. Segundo, o caso “fatura ainda
+              não existe” não pode ser tratado como erro definitivo: ele é um
+              estado temporário, e o sistema precisa conseguir resolver a
+              conciliação depois, quando o dado chegar.
+            </p>
+
+            <h2 class="h2">Conclusão</h2>
+
+            <p>
+              Webhook idempotente não é um luxo de arquitetura. Em cobrança, é
+              uma exigência básica: se o mesmo evento pode chegar duas vezes — e
+              pode —, o sistema precisa estar preparado para isso desde o
+              primeiro dia.
+            </p>
+
+            <p>
+              No COBRI, esse trabalho se traduziu em quatro coisas concretas:
+              aceitar os identificadores do Asaas sem quebrar a conciliação,
+              conciliar o webhook antecipado, mostrar o motivo da rejeição ao
+              lado da cobrança e cobrir o caminho com teste de idempotência e
+              diagnóstico dos casos incertos.
+            </p>
+
+            <p>
+              O projeto segue em homologação e validação final. A lição que fica
+              é simples e vale para qualquer integração com webhook de pagamento:
+              não confie na ordem nem na unicidade das entregas. Confie na
+              identidade do evento, no estado da fatura e em um registro claro
+              do que já foi processado. O resto é consequência.
+            </p>
+
+            <hr />
+
+            <h2 class="h2">Assinatura</h2>
+
+            <p class="muted">
+              André Blos Aliatti — desenvolvedor fullstack Java + React, com foco
+              em APIs REST com Spring Boot, modelagem de dados e integração
+              frontend-backend. Neste artigo, documenta o trabalho real de
+              integração do Asaas no COBRI.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="/blog/">Voltar ao blog</a>
+              <a class="btn ghost" href="/projetos/">Ver projetos</a>
+            </div>
+
+            <footer class="post-tags">
+              <span>Tags:</span>
+              <a href="/tag/webhook/">Webhook</a>
+              <a href="/tag/asaas/">Asaas</a>
+              <a href="/tag/idempotencia/">Idempotência</a>
+              <a href="/tag/backend/">Backend</a>
+              <a href="/tag/java/">Java</a>
+              <a href="/tag/spring-boot/">Spring Boot</a>
+              <a href="/tag/cobri/">COBRI</a>
+              <a href="/tag/andre-blos-aliatti/">André Blos Aliatti</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> André Blos Aliatti</p>
+      </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
