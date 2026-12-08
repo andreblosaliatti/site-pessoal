@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      V3 de um app de saúde e comunicação: fila única de solicitações e agenda externa reconciliada —
+      André Blos Aliatti
+    </title>
+    <meta
+      name="description"
+      content="Versão nova não é só tela nova. Nesta V3 de um app de saúde e comunicação, o trabalho foi consolidar o que o app já fazia e corrigir o que travava o uso: fila única de solicitações, agenda externa reconciliada e regressão mobile antes de liberar. Por André Blos Aliatti."
+    />
+
+    <meta name="author" content="André Blos Aliatti" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://andreblosaliatti.dev/blog/v3-app-saude-fila-unica-agenda-reconciliada/"
+    />
+
+    <meta
+      property="og:title"
+      content="V3 de um app de saúde e comunicação: fila única de solicitações e agenda externa reconciliada"
+    />
+    <meta
+      property="og:description"
+      content="Versão nova não é só tela nova: consolidar o que o app já fazia, fila única de solicitações, agenda externa reconciliada e regressão mobile antes de liberar."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://andreblosaliatti.dev/blog/v3-app-saude-fila-unica-agenda-reconciliada/"
+    />
+    <meta property="og:image" content="/assets/img/og-default.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="V3 de um app de saúde e comunicação: fila única de solicitações e agenda externa reconciliada"
+    />
+    <meta
+      name="twitter:description"
+      content="Consolidar antes de inventar: fila única de solicitações, agenda reconciliada e regressão mobile antes de liberar."
+    />
+    <meta name="twitter:image" content="/assets/img/og-default.png" />
+
+    <!-- Web Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/styles/themes/default.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/webawesome.loader.js"
+    ></script>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../css/global.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="../../index.html" aria-label="Voltar para Home">
+          <img
+            class="brand-logo"
+            src="../../assets/img/logo-andre-transp.png"
+            alt="André Blos Aliatti"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="brand-text">André Blos Aliatti</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a class="nav-link-desktop" href="/sobre/">Sobre</a>
+          <a class="nav-link-desktop" href="/projetos/">Portfólio</a>
+          <a class="nav-link-desktop" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link-desktop" href="/contato/">Contato</a>
+        </nav>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <wa-icon name="bars"></wa-icon>
+        </button>
+      </div>
+
+      <nav class="nav-panel" id="navPanel" hidden>
+        <div class="container nav-inner">
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link nav-cta" href="/contato/">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="main">
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">ARTIGO</p>
+
+          <h1 class="h1">
+            V3 de um app de saúde e comunicação: fila única de solicitações e agenda externa reconciliada
+            <span class="h1-accent">
+              Consolidar o que já funcionava, centralizar os pedidos e reconciliar a agenda — sem quebrar o fluxo antigo.
+            </span>
+          </h1>
+
+          <p class="muted">Dez 2026 • 8–10 min de leitura</p>
+
+          <div class="chips">
+            <span class="chip">Java</span>
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Backend</span>
+            <span class="chip">Mobile</span>
+            <span class="chip">API</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPA -->
+      <section class="section">
+        <div class="container">
+          <div class="post-cover">
+            <img
+              src="../../assets/img/og-default.png"
+              alt="Capa do artigo: V3 de um app de saúde e comunicação: fila única de solicitações e agenda externa reconciliada"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO -->
+      <section class="section">
+        <div class="container">
+          <article class="card article">
+            <p class="muted">Por André Blos Aliatti</p>
+
+            <p>
+              Versão nova não é só tela nova. Nesta V3 de um app de saúde e
+              comunicação, o trabalho foi consolidar o que o app já fazia e
+              corrigir o que travava o uso: fila única de solicitações, agenda
+              externa reconciliada e regressão mobile antes de liberar.
+            </p>
+
+            <p>
+              Quem usa o app todos os dias não quer saber o número da versão.
+              Quer que o pedido chegue, que a agenda esteja certa e que nada
+              do que funcionava ontem deixe de funcionar hoje. A V3 foi
+              construída a partir dessa expectativa — e este artigo conta as
+              quatro decisões que sustentaram ela.
+            </p>
+
+            <h2 class="h2">O problema: o que travava o uso antes da V3</h2>
+
+            <p>
+              Antes da V3, três dores apareciam sempre juntas:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Pedidos espalhados.</strong> As solicitações chegavam
+                por caminhos diferentes, e cada caminho tinha o seu jeito de
+                registrar, acompanhar e responder. O resultado era retrabalho
+                para quem atendia e, pior, pedido que se perdia no meio do
+                caminho.
+              </li>
+              <li>
+                <strong>Agenda fora de sincronia.</strong> O que mudava na
+                agenda externa nem sempre refletia dentro do app. Quando os
+                dois lados discordavam, alguém precisava resolver o conflito
+                na mão — e nem sempre a tempo.
+              </li>
+              <li>
+                <strong>Medo de quebrar o que funcionava.</strong> Cada versão
+                nova carregava o risco de uma regressão silenciosa: uma tela
+                nova no ar, mas um fluxo antigo quebrado, descoberto só quando
+                o usuário já tinha esbarrado nele.
+              </li>
+            </ul>
+
+            <p>
+              Nenhuma dessas dores se resolve com uma tela nova. Por isso a V3
+              começou por outro lugar: consolidar antes de inventar.
+            </p>
+
+            <h2 class="h2">1. Consolidar antes de inventar</h2>
+
+            <p>
+              A primeira decisão da V3 foi a menos visível — e a mais
+              importante. Antes de somar qualquer novidade, a versão nova
+              tinha um compromisso: não quebrar o que já funcionava.
+            </p>
+
+            <p>
+              Consolidar, aqui, significa três coisas na prática:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Revisar o fluxo real, não o fluxo imaginado.</strong>
+                O que o usuário já fazia na versão anterior virou a lista do
+                que a V3 precisava preservar.
+              </li>
+              <li>
+                <strong>Corrigir o que travava o uso, em vez de empilhar função nova.</strong>
+                Se algo travava o dia a dia, isso entrava na V3 antes de
+                qualquer novidade.
+              </li>
+              <li>
+                <strong>Tratar a versão nova como uma promessa de estabilidade.</strong>
+                Quem atualiza o app precisa sentir que ganhou, não que apostou.
+              </li>
+            </ul>
+
+            <p>
+              É uma decisão contraintuitiva para quem gosta de lançar coisa
+              nova, mas é ela que faz uma V3 ser confiável: a novidade vem
+              depois da estabilidade, não no lugar dela.
+            </p>
+
+            <h2 class="h2">2. Fila única de solicitações</h2>
+
+            <p>
+              A mudança mais concreta da V3 é a fila única de solicitações.
+              Pedidos que chegavam espalhados agora entram por um lugar só.
+              Menos retrabalho, nenhum pedido perdido.
+            </p>
+
+            <p>
+              Na prática, a fila única resolve três problemas de uma vez:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Um ponto de entrada.</strong> Não importa por onde a
+                solicitação nasce: ela entra na mesma fila, com o mesmo
+                registro e o mesmo acompanhamento.
+              </li>
+              <li>
+                <strong>Um estado claro.</strong> Cada solicitação tem um
+                estado visível — recebida, em atendimento, resolvida — em vez
+                de viver espalhada em conversas e anotações.
+              </li>
+              <li>
+                <strong>Nenhum pedido sem dono.</strong> Se tudo passa por um
+                lugar só, fica visível o que ainda não foi atendido. O pedido
+                perdido deixa de ser um acidente e vira algo que o próprio
+                sistema impede.
+              </li>
+            </ul>
+
+            <p>
+              O trecho abaixo é um esboço ilustrativo do raciocínio — não é o
+              código exato do repositório. Ele resume a ideia central: uma
+              única porta de entrada, que normaliza a origem e registra a
+              solicitação antes de qualquer outra coisa.
+            </p>
+
+            <pre><code>// Exemplo ilustrativo — não é o código exato do projeto.
+Solicitacao registrar(NovaSolicitacao entrada) {
+    // Toda solicitação, qualquer que seja a origem,
+    // entra pela mesma fila e com o mesmo formato.
+    Solicitacao solicitacao = normalizar(entrada);
+
+    // Registrar primeiro, processar depois:
+    // se algo falhar no caminho, o pedido já existe
+    // e não se perde.
+    fila.salvar(solicitacao);
+
+    return solicitacao;
+}</code></pre>
+
+            <p>
+              Dois detalhes merecem atenção nesse esboço. Primeiro, a
+              normalização acontece na entrada: é ela que permite que origens
+              diferentes virem o mesmo tipo de registro. Segundo, o registro
+              acontece antes do processamento — é isso que garante que um
+              pedido não se perca quando alguma etapa falha no meio do caminho.
+            </p>
+
+            <h2 class="h2">3. Agenda externa reconciliada</h2>
+
+            <p>
+              A segunda mudança da V3 é a reconciliação com a agenda externa:
+              o que muda fora do app reflete dentro dele, sem conflito.
+            </p>
+
+            <p>
+              Uma agenda que vive em dois lugares — fora do app e dentro dele
+              — precisa de uma regra clara para quando os dois lados
+              discordam. A V3 trata isso como reconciliação, não como
+              sobrescrita cega:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>O estado atual manda.</strong> A reconciliação compara
+                o que está na agenda externa com o que está no app e resolve a
+                partir do estado mais recente, em vez de confiar na ordem em
+                que as mudanças chegaram.
+              </li>
+              <li>
+                <strong>Mudança fora, reflexo dentro.</strong> Quando algo muda
+                na agenda externa, o app reflete a mudança — sem que ninguém
+                precise replicar nada à mão.
+              </li>
+              <li>
+                <strong>Sem conflito silencioso.</strong> Se dois lados
+                divergem, a divergência é resolvida por regra, não empurrada
+                para o usuário descobrir depois.
+              </li>
+            </ul>
+
+            <p>
+              O ganho prático é simples de medir: menos ida e volta para
+              confirmar horário, menos "a agenda diz uma coisa e o app diz
+              outra" e menos retrabalho para quem atende.
+            </p>
+
+            <h2 class="h2">4. Regressão mobile antes de liberar</h2>
+
+            <p>
+              A quarta decisão da V3 é de processo, não de código: testar o
+              fluxo antigo, não só a tela nova, antes de liberar a versão.
+            </p>
+
+            <p>
+              Regressão mobile, na prática, é montar o teste a partir do que
+              o usuário já fazia na versão anterior:
+            </p>
+
+            <ul class="about-list">
+              <li>
+                <strong>Listar os fluxos que já existiam</strong> — os caminhos
+                que as pessoas percorrem todos os dias.
+              </li>
+              <li>
+                <strong>Rodar esses fluxos na versão nova</strong> — na tela
+                nova e na tela antiga, do início ao fim.
+              </li>
+              <li>
+                <strong>Só liberar quando o antigo continua funcionando</strong>
+                — a novidade não vale uma quebra no que já estava certo.
+              </li>
+            </ul>
+
+            <p>
+              É um trabalho pouco glamoroso e é exatamente por isso que ele
+              costuma ser pulado — e é também por isso que tanta versão nova
+              chega com um bug que "ninguém viu". Na V3, a regressão foi parte
+              da definição de pronto: sem ela, a versão não sai.
+            </p>
+
+            <h2 class="h2">Conclusão</h2>
+
+            <p>
+              A V3 de um app de saúde e comunicação não se resume a uma tela
+              nova. Ela se resume a quatro compromissos: consolidar o que já
+              funcionava, centralizar as solicitações numa fila única,
+              reconciliar a agenda externa sem conflito e testar o fluxo
+              antigo antes de liberar.
+            </p>
+
+            <p>
+              O fio que une os quatro é o mesmo: respeitar o uso real. Um app
+              de saúde e comunicação é usado por gente com pressa, com um
+              pedido para fazer ou um horário para confirmar. A versão nova
+              precisa servir a essa pressa — e não atrapalhar ela.
+            </p>
+
+            <p>
+              <strong>Qual dessas 4 mudanças você faria primeiro no seu app?</strong>
+            </p>
+
+            <hr />
+
+            <h2 class="h2">Assinatura</h2>
+
+            <p class="muted">
+              André Blos Aliatti — desenvolvedor fullstack Java + React, com
+              foco em APIs REST com Spring Boot. Neste artigo, documenta o
+              trabalho real da V3 de um app de saúde e comunicação:
+              consolidação, fila única de solicitações, agenda externa
+              reconciliada e regressão mobile.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="/blog/">Voltar ao blog</a>
+              <a class="btn ghost" href="/projetos/">Ver projetos</a>
+            </div>
+
+            <footer class="post-tags">
+              <span>Tags:</span>
+              <a href="/tag/java/">Java</a>
+              <a href="/tag/spring-boot/">Spring Boot</a>
+              <a href="/tag/backend/">Backend</a>
+              <a href="/tag/mobile/">Mobile</a>
+              <a href="/tag/api/">API</a>
+              <a href="/tag/andre-blos-aliatti/">André Blos Aliatti</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> André Blos Aliatti</p>
+      </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
