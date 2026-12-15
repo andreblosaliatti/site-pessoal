@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      SEO técnico na prática: os furos que impediam meu site de ser encontrado — e de ser navegado —
+      André Blos Aliatti
+    </title>
+    <meta
+      name="description"
+      content="Auditei meus dois sites pessoais e achei sitemap apontando para o domínio errado, robot.txt no singular, canonical trocado, og:image faltando e menu mobile cortando itens. O checklist completo do que corrigi, por André Blos Aliatti."
+    />
+
+    <meta name="author" content="André Blos Aliatti" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://andreblosaliatti.dev/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado/"
+    />
+
+    <meta
+      property="og:title"
+      content="SEO técnico na prática: os furos que impediam meu site de ser encontrado — e de ser navegado"
+    />
+    <meta
+      property="og:description"
+      content="Auditei meus dois sites e achei sitemap apontando para o domínio errado, robot.txt no singular, canonical trocado e menu mobile cortando itens. O checklist completo do que corrigi."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://andreblosaliatti.dev/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado/"
+    />
+    <meta property="og:image" content="https://andreblosaliatti.dev/assets/img/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado-capa.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SEO técnico na prática: os furos que impediam meu site de ser encontrado — e de ser navegado"
+    />
+    <meta
+      name="twitter:description"
+      content="Auditei meus dois sites e achei sitemap apontando para o domínio errado, robot.txt no singular, canonical trocado e menu mobile cortando itens. O checklist completo do que corrigi."
+    />
+    <meta name="twitter:image" content="https://andreblosaliatti.dev/assets/img/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado-capa.png" />
+
+    <!-- Web Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/styles/themes/default.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/webawesome.loader.js"
+    ></script>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../css/global.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="../../index.html" aria-label="Voltar para Home">
+          <img
+            class="brand-logo"
+            src="../../assets/img/logo-andre-transp.png"
+            alt="André Blos Aliatti"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="brand-text">André Blos Aliatti</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a class="nav-link-desktop" href="/sobre/">Sobre</a>
+          <a class="nav-link-desktop" href="/projetos/">Portfólio</a>
+          <a class="nav-link-desktop" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link-desktop" href="/contato/">Contato</a>
+        </nav>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <wa-icon name="bars"></wa-icon>
+        </button>
+      </div>
+
+      <nav class="nav-panel" id="navPanel" hidden>
+        <div class="container nav-inner">
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link nav-cta" href="/contato/">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="main">
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">ARTIGO</p>
+
+          <h1 class="h1">
+            SEO técnico na prática: os furos que impediam meu site de ser encontrado — e de ser navegado
+            <span class="h1-accent">
+              Sitemap trocado, robot.txt no singular, canonical fantasma e menu mobile cortando itens: a auditoria completa dos meus dois sites.
+            </span>
+          </h1>
+
+          <p class="muted">Dez 2026 • 7–9 min de leitura</p>
+
+          <div class="chips">
+            <span class="chip">SEO técnico</span>
+            <span class="chip">Desenvolvimento Web</span>
+            <span class="chip">HTML</span>
+            <span class="chip">Sites</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPA -->
+      <section class="section">
+        <div class="container">
+          <div class="post-cover">
+            <img
+              src="../../assets/img/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado-capa.png"
+              alt="Capa do artigo: SEO técnico na prática: os furos que impediam meu site de ser encontrado — e de ser navegado"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO -->
+      <section class="section">
+        <div class="container">
+          <article class="card article">
+            <p class="muted">Por André Blos Aliatti</p>
+
+            <p>
+              Meu site estava invisível. Não por falta de conteúdo: eu publico artigos, mantenho as páginas atualizadas e assino tudo com meu nome, André Blos Aliatti, porque um dos meus objetivos é simples — quando alguém pesquisar meu nome no Google, encontrar o meu trabalho.
+            </p>
+            <p>
+              Na sexta-feira, resolvi auditar a base técnica dos meus dois sites pessoais, andreblosaliatti.dev e andreblosaliatti.com.br, antes de produzir qualquer conteúdo novo. Achei uma lista de furos que nenhum artigo bom compensa. No sábado, navegando pelo celular como visitante, achei o resto.
+            </p>
+            <p>
+              Este artigo é o checklist do que estava errado e do que eu corrigi. Se você mantém um site próprio, vale rodar a mesma auditoria — ela leva uma tarde e evita meses publicando para um buscador que não consegue ler o que você escreveu.
+            </p>
+            <h2 class="h2">1. Sitemap: um mapa por domínio, com as páginas reais</h2>
+            <p>
+              O primeiro furo foi o mais constrangedor. O sitemap do andreblosaliatti.com.br listava URLs do andreblosaliatti.dev. E o sitemap do .dev estava vazio. Na prática, eu entregava ao Google um mapa do site errado em um domínio e mapa nenhum no outro. Para completar, os artigos mais novos não estavam em nenhum dos dois sitemaps.
+            </p>
+            <p>
+              A correção: reescrever cada sitemap com as URLs do próprio domínio, incluindo todas as páginas e artigos reais que existem naquele site. Sitemap não é enfeite: é a lista oficial do que você quer que o buscador conheça.
+            </p>
+            <p>
+              Exemplo ilustrativo de um trecho de sitemap:
+            </p>
+            <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://andreblosaliatti.dev/blog/&lt;/loc&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://andreblosaliatti.dev/projetos/&lt;/loc&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+            <h2 class="h2">2. robots.txt: o nome exato, ou não existe</h2>
+            <p>
+              No andreblosaliatti.dev existia um arquivo chamado robot.txt, no singular. O Google só lê robots.txt, com "s". Um arquivo com o nome errado é o mesmo que arquivo nenhum: nenhuma instrução de rastreamento, nenhum apontamento para o sitemap.
+            </p>
+            <p>
+              A correção foi criar o robots.txt de verdade, apontando para o sitemap do próprio domínio.
+            </p>
+            <p>
+              Exemplo ilustrativo:
+            </p>
+            <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://andreblosaliatti.dev/sitemap.xml</code></pre>
+            <h2 class="h2">3. Canonical: o endereço oficial precisa existir</h2>
+            <p>
+              Algumas páginas declaravam como endereço oficial, na tag canonical, uma URL em um domínio onde a página nem existia. O canonical é a forma de dizer ao buscador "a versão que vale é esta". Se você aponta para um endereço que não existe, está pedindo para o buscador ignorar a página real em favor de uma página fantasma.
+            </p>
+            <p>
+              Na mesma passada, tirei do sitemap as páginas que só servem para redirecionar. Página de redirecionamento não é conteúdo: ela não deve ser anunciada ao buscador como se fosse um destino.
+            </p>
+            <p>
+              Exemplo ilustrativo da tag canonical no cabeçalho da página:
+            </p>
+            <pre><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://andreblosaliatti.com.br/projetos-andre-blos-aliatti/&quot;&gt;</code></pre>
+            <h2 class="h2">4. og:image padrão: compartilhar também é ser encontrado</h2>
+            <p>
+              Faltava, nos dois sites, a imagem padrão de compartilhamento, a og:image. Quando alguém compartilha um link seu no WhatsApp, no LinkedIn ou no X, é essa imagem que aparece na prévia. Sem ela, a prévia sai pobre ou quebrada — e parte dos cliques morre ali, antes de a pessoa sequer chegar ao site.
+            </p>
+            <p>
+              A correção foi gerar uma imagem padrão com meu nome e minha área de atuação e referenciá-la nas páginas dos dois sites. Artigo com capa própria usa a capa; o resto cai na imagem padrão, que pelo menos apresenta quem eu sou.
+            </p>
+            <p>
+              Exemplo ilustrativo:
+            </p>
+            <pre><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://andreblosaliatti.dev/assets/img/og-default.png&quot;&gt;</code></pre>
+            <h2 class="h2">5. Navegação e links internos: página órfã não é achada</h2>
+            <p>
+              Uma página que existe mas não aparece na navegação depende de o visitante adivinhar o endereço. Foi o caso da página de mídia do andreblosaliatti.com.br: estava no ar, mas fora do menu. Ela entrou na navegação, antes do item de contato, em todas as páginas do site.
+            </p>
+            <p>
+              Link interno é sinalização. Se uma página importa, ela precisa estar a um clique de qualquer outra — para o visitante e para o robô do buscador, que descobre páginas seguindo links.
+            </p>
+            <h2 class="h2">6. Menu mobile: o furo que só aparece no celular</h2>
+            <p>
+              Esse eu não achei em auditoria nenhuma. Achei no sábado, abrindo meu próprio site no celular, como visitante. O menu mobile tinha uma altura máxima fixa de 320px, de quando o menu tinha menos itens. Com o menu maior, os últimos itens ficavam cortados: quem entrava pelo telefone simplesmente não via duas páginas do site.
+            </p>
+            <p>
+              A correção foi aumentar a altura máxima do painel do menu nos dois sites e conferir no ar, no celular.
+            </p>
+            <p>
+              Exemplo ilustrativo do tipo de regra que causou o problema:
+            </p>
+            <pre><code>/* Exemplo ilustrativo: altura fixa que corta itens quando o menu cresce */
+.nav-panel.is-open {
+  max-height: 320px; /* valor antigo, insuficiente para o menu atual */
+  overflow: hidden;
+}</code></pre>
+            <p>
+              A lição aqui não é sobre CSS. É que site se testa no aparelho e no layout reais. No desktop, estava tudo certo — e era justamente no celular, onde a maioria das visitas acontece, que o menu quebrava.
+            </p>
+            <h2 class="h2">7. Página de projetos atual: conteúdo velho também é furo</h2>
+            <p>
+              Na mesma visita pelo celular, vi que as páginas de projetos dos dois sites estavam desatualizadas: destacavam um projeto antigo e projetos de curso, enquanto o trabalho atual ficava escondido. Para quem chega pelo Google e quer saber o que eu faço hoje, a página respondia errado.
+            </p>
+            <p>
+              Atualizei as duas páginas: o trabalho em produção primeiro, os sistemas em desenvolvimento depois, e os projetos de formação no lugar deles, como formação. Sem exagero e sem prometer o que ainda não está no ar — página de projetos é prova, não propaganda.
+            </p>
+            <h2 class="h2">Auditar, corrigir, medir — nessa ordem</h2>
+            <p>
+              Depois de corrigir tudo e conferir no ar, começa a parte que a maioria pula: medir. A partir desta semana, toda segunda-feira eu confiro como meu nome aparece no Google — nos resultados da web e nas imagens — e registro o que entrou, o que saiu e em que posição os meus links estão.
+            </p>
+            <p>
+              Isso importa por dois motivos. Primeiro, porque correção de SEO técnico não muda resultado no mesmo dia: o buscador precisa recrawlear, reindexar e reorganizar, e isso leva dias ou semanas. Segundo, porque sem medição semanal, qualquer mudança vira opinião. Com medição, vira experimento: mudei isto, o resultado se moveu assim.
+            </p>
+            <p>
+              A ordem que eu recomendo, e que eu mesmo não segui até agora, é esta:
+            </p>
+            <ol class="about-list">
+              <li>Audite a base técnica antes de produzir conteúdo novo.</li>
+              <li>Corrija os furos e confira cada correção no ar, no celular inclusive.</li>
+              <li>Meça toda semana, com registro, antes de otimizar qualquer outra coisa.</li>
+            </ol>
+            <p>
+              O dono é o melhor QA do próprio site. Ninguém navega no seu site com o mesmo olhar de quem depende dele — nem o buscador, que só lê o que a base técnica deixa ele ler.
+            </p>
+            <p>
+              E você: já auditou o seu site pelo celular, como visitante? O que achou quando olhou com esse olhar?
+            </p>
+            <p>
+              — André Blos Aliatti
+            </p>
+            <hr />
+
+            <h2 class="h2">Assinatura</h2>
+
+            <p class="muted">
+              André Blos Aliatti — desenvolvedor fullstack Java + React, com
+              foco em APIs REST com Spring Boot. Neste artigo, documenta a
+              auditoria de SEO técnico dos próprios sites: sitemap, robots.txt,
+              canonical, og:image, navegação, menu mobile e página de projetos.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="/blog/">Voltar ao blog</a>
+              <a class="btn ghost" href="/projetos/">Ver projetos</a>
+            </div>
+
+            <footer class="post-tags">
+              <span>Tags:</span>
+              <a href="/tag/seo-tecnico/">SEO técnico</a>
+              <a href="/tag/desenvolvimento-web/">Desenvolvimento Web</a>
+              <a href="/tag/html/">HTML</a>
+              <a href="/tag/sites/">Sites</a>
+              <a href="/tag/andre-blos-aliatti/">André Blos Aliatti</a>
+            </footer>
+
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> André Blos Aliatti</p>
+      </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
