@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      Retrospectiva 2026: entregas, produção e evolução de produto —
+      André Blos Aliatti
+    </title>
+    <meta
+      name="description"
+      content="Retrospectiva 2026 de André Blos Aliatti: aplicativo de saúde em produção na App Store, sistema de cobranças multiempresa, Med Game em homologação e presença digital com método."
+    />
+
+    <meta name="author" content="André Blos Aliatti" />
+    <meta name="robots" content="index, follow" />
+
+    <link
+      rel="canonical"
+      href="https://andreblosaliatti.dev/blog/retrospectiva-2026-projetos-construidos/"
+    />
+
+    <meta
+      property="og:title"
+      content="Retrospectiva 2026: entregas, produção e evolução de produto"
+    />
+    <meta
+      property="og:description"
+      content="App de saúde em produção, cobranças multiempresa, Med Game em homologação e presença com método: as entregas de 2026, por André Blos Aliatti."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://andreblosaliatti.dev/blog/retrospectiva-2026-projetos-construidos/"
+    />
+    <meta property="og:image" content="https://andreblosaliatti.dev/assets/img/blog/retrospectiva-2026-projetos-construidos-capa.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Retrospectiva 2026: entregas, produção e evolução de produto"
+    />
+    <meta
+      name="twitter:description"
+      content="App de saúde em produção, cobranças multiempresa, Med Game em homologação e presença com método: as entregas de 2026, por André Blos Aliatti."
+    />
+    <meta name="twitter:image" content="https://andreblosaliatti.dev/assets/img/blog/retrospectiva-2026-projetos-construidos-capa.png" />
+
+    <!-- Web Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/styles/themes/default.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.1.0/dist-cdn/webawesome.loader.js"
+    ></script>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../css/global.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="../../index.html" aria-label="Voltar para Home">
+          <img
+            class="brand-logo"
+            src="../../assets/img/logo-andre-transp.png"
+            alt="André Blos Aliatti"
+            onerror="this.style.display = 'none'"
+          />
+          <span class="brand-text">André Blos Aliatti</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a class="nav-link-desktop" href="/sobre/">Sobre</a>
+          <a class="nav-link-desktop" href="/projetos/">Portfólio</a>
+          <a class="nav-link-desktop" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link-desktop" href="/contato/">Contato</a>
+        </nav>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <wa-icon name="bars"></wa-icon>
+        </button>
+      </div>
+
+      <nav class="nav-panel" id="navPanel" hidden>
+        <div class="container nav-inner">
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+          <a class="nav-link nav-cta" href="/contato/">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="main">
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="container">
+          <p class="eyebrow">ARTIGO</p>
+
+          <h1 class="h1">
+            Retrospectiva 2026: entregas, produção e evolução de produto
+            <span class="h1-accent">
+              App de saúde em produção, cobranças multiempresa, Med Game em homologação e presença com método.
+            </span>
+          </h1>
+
+          <p class="muted">Dez 2026 • 5–7 min de leitura</p>
+
+          <div class="chips">
+            <span class="chip">Retrospectiva</span>
+            <span class="chip">Java</span>
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Produto Digital</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPA -->
+      <section class="section">
+        <div class="container">
+          <div class="post-cover">
+            <img
+              src="../../assets/img/blog/retrospectiva-2026-projetos-construidos-capa.png"
+              alt="Capa do artigo: Retrospectiva 2026: entregas, produção e evolução de produto"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO -->
+      <section class="section">
+        <div class="container">
+          <article class="card article">
+            <p class="muted">Por André Blos Aliatti</p>
+
+            <p>
+              Sou André Blos Aliatti, desenvolvedor fullstack Java e React, e esta retrospectiva de 2026 é organizada pelo critério que uso no trabalho: o que foi entregue, o que entrou em produção, o que evoluiu e o que aprendi operando sistemas reais.
+            </p>
+            <h2 class="h2">Aplicativo de saúde e comunicação em produção</h2>
+            <p>
+              O principal produto do ano é um aplicativo de saúde e comunicação publicado na App Store e utilizado na operação diária de atendimento. A solução centraliza solicitações, receitas, guias de exame, agenda e comunicação entre pacientes e equipe, reduzindo a dispersão de pedidos em canais informais e dando rastreabilidade ao fluxo: cada solicitação tem status, responsável e histórico.
+            </p>
+            <p>
+              Em dezembro, a <a href="/blog/v3-app-saude-fila-unica-agenda-reconciliada/">versão 3</a> consolidou essa operação com fila única de solicitações e reconciliação entre agenda externa e agenda do aplicativo, eliminando conflitos de horário entre sistemas. O release foi precedido por testes de regressão sobre os fluxos já utilizados pelos usuários, porque evolução de produto em produção exige compatibilidade com o comportamento estabelecido. Qualidade, nesse contexto, não é etapa final: é critério de liberação.
+            </p>
+            <h2 class="h2">Sistema de cobranças multiempresa</h2>
+            <p>
+              Na frente financeira, desenvolvi um sistema de cobranças multiempresa integrado ao Asaas, voltado a empresas com operação recorrente de clientes, cobranças e pagamentos. O desafio central de uma integração desse tipo não está no caminho feliz, e sim no comportamento sob falha: provedores de pagamento podem reenviar notificações, conexões expiram e eventos chegam fora de ordem.
+            </p>
+            <p>
+              A arquitetura trata cada evento de forma deduplicada e rastreável, de modo que uma notificação repetida não produza efeito financeiro duplicado. É esse tipo de decisão, tomada no desenho da integração, que separa um sistema demonstrável de um sistema confiável para operar dinheiro de terceiros.
+            </p>
+            <h2 class="h2">Med Game: produto próprio em homologação</h2>
+            <p>
+              O Med Game é meu produto próprio: um jogo de quiz de medicina voltado à preparação para residência, com banco de questões reais de provas do ENARE, gabarito comentado e três modos de jogo, Solo, Trilha por especialidade e Duelo entre jogadores, com estatísticas de desempenho e revisão de questões.
+            </p>
+            <p>
+              Tecnicamente, é uma plataforma completa: aplicativo Flutter para Android e iOS, API em Java 21 com Spring Boot, PostgreSQL e painel administrativo em React para gestão do catálogo. O produto está em homologação, etapa em que escopo, estabilidade e experiência são validados antes da publicação. Construir produto próprio desenvolve uma competência complementar à entrega para clientes: gestão de escopo, priorização e responsabilidade integral pelo ciclo de vida.
+            </p>
+            <h2 class="h2">Marketplace e plataforma de gestão em evolução</h2>
+            <p>
+              Um marketplace de serviços manuais e uma plataforma de gestão para empresa de serviços seguiram em evolução ao longo do ano, com foco em homologação, backup e fundação técnica para crescimento. Nem toda entrega do ano é lançamento, e comunicar o estágio real de cada produto faz parte da credibilidade profissional: sistema em evolução se apresenta como evolução, não como produção.
+            </p>
+            <h2 class="h2">Presença digital como ativo profissional</h2>
+            <p>
+              Em dezembro, <a href="/blog/seo-tecnico-furos-que-impediam-meu-site-de-ser-encontrado/">auditei meus dois sites pessoais</a> e encontrei falhas técnicas que comprometiam a indexação: sitemap apontando para domínio incorreto, arquivo robots.txt nomeado incorretamente, canonicals inválidos e navegação mobile truncada. As correções foram aplicadas e validadas em produção, e o acompanhamento da presença do meu nome na busca passou a ser semanal, com registro comparativo.
+            </p>
+            <p>
+              Em paralelo, estruturei um calendário editorial semanal que transforma entregas reais em conteúdo técnico para Instagram, LinkedIn, Medium, Dev.to, X e blog. Posicionamento profissional, tratado com o mesmo rigor de um produto, tem processo, cadência e medição.
+            </p>
+            <h2 class="h2">Stack, método e próximos passos</h2>
+            <p>
+              A stack consolidada em 2026 combina Java com Spring Boot e PostgreSQL no backend, React e Flutter no frontend, com entregas orientadas por homologação, regressão e observação em produção. Em paralelo, sigo na graduação em Engenharia de Software, iniciada em 2024, que sustenta o fundamento por trás das decisões práticas.
+            </p>
+            <p>
+              Para 2027, as prioridades são publicar o Med Game, ampliar o portfólio de sistemas em produção e consolidar a presença digital como canal de geração de oportunidades qualificadas.
+            </p>
+            <p>
+              E você, qual entrega definiu o seu 2026?
+            </p>
+            <p>
+              — André Blos Aliatti
+            </p>
+            <hr />
+
+            <h2 class="h2">Assinatura</h2>
+
+            <p class="muted">
+              André Blos Aliatti — desenvolvedor fullstack Java + React, com
+              foco em APIs REST com Spring Boot. Nesta retrospectiva, documenta
+              as entregas de 2026: aplicativo de saúde em produção, sistema de
+              cobranças multiempresa, Med Game e presença digital com método.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="/blog/">Voltar ao blog</a>
+              <a class="btn ghost" href="/projetos/">Ver projetos</a>
+            </div>
+
+            <footer class="post-tags">
+              <span>Tags:</span>
+              <a href="/tag/retrospectiva/">Retrospectiva</a>
+              <a href="/tag/java/">Java</a>
+              <a href="/tag/spring-boot/">Spring Boot</a>
+              <a href="/tag/produto-digital/">Produto Digital</a>
+              <a href="/tag/andre-blos-aliatti/">André Blos Aliatti</a>
+            </footer>
+
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> André Blos Aliatti</p>
+      </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
